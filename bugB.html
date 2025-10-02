@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan d'Entraînement Bug Bounty</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #4CAF50;
+            --background-color: #ecf0f1;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --border-radius: 8px;
+            --shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        header h1 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+        header p {
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .tab-button {
+            padding: 12px 20px;
+            border: none;
+            background-color: var(--secondary-color);
+            color: white;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            flex-grow: 1;
+            margin: 0 5px;
+            text-align: center;
+        }
+        .tab-button.active, .tab-button:hover {
+            background-color: var(--accent-color);
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            color: var(--primary-color);
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+        .section {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 12px;
+        }
+        label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-color);
+        }
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+        }
+        blockquote {
+            border-left: 5px solid var(--secondary-color);
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Plan d'Entraînement Intensif : Objectif Bercy !</h1>
+            <p>Votre feuille de route pour passer de novice à chasseur de bugs en 3 semaines.</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" onclick="openTab('semaine1')">Semaine 1 : Les Fondations</button>
+            <button class="tab-button" onclick="openTab('semaine2')">Semaine 2 : La Pratique Approfondie</button>
+            <button class="tab-button" onclick="openTab('semaine3')">Semaine 3 : Méthodologie & Préparation</button>
+        </nav>
+
+        <div id="semaine1" class="tab-content active">
+            <h2>Semaine 1 : Les Fondations Solides</h2>
+            <p>Cette semaine, on installe les outils, on comprend le fonctionnement du web et on s'attaque aux premières vulnérabilités, les plus logiques et gratifiantes.</p>
+
+            <blockquote>
+                <strong>Objectif de la semaine :</strong> Être capable d'intercepter une requête avec Burp Suite, de trouver et d'exploiter une vulnérabilité de type IDOR (Broken Access Control) simple, et de rédiger un mini-rapport de preuve de concept.
+            </blockquote>
+
+            <div class="section">
+                <h3>🧠 Concepts et Vulnérabilités à Maîtriser</h3>
+                <ul>
+                    <li><label><input type="checkbox"> Comprendre le modèle client-serveur et le protocole HTTP (Requêtes/Réponses, Méthodes GET/POST, Codes de statut).</label></li>
+                    <li><label><input type="checkbox"> Découverte de l'<a href="https://owasp.org/Top10/fr/" target="_blank">OWASP Top 10</a>.</label></li>
+                    <li><label><input type="checkbox"> Focus sur <strong>A01:2021 - Broken Access Control</strong>, en particulier les Insecure Direct Object References (IDOR).</label></li>
+                    <li><label><input type="checkbox"> Introduction à <strong>A03:2021 - Injection</strong> (sans approfondir).</label></li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>🛠️ Outils Essentiels</h3>
+                <ul>
+                    <li><label><input type="checkbox"> <strong>Installer <a href="https://portswigger.net/burp/communitydownload" target="_blank">Burp Suite Community Edition</a> :</strong> C'est votre principal outil. Apprenez à le configurer avec votre navigateur (proxy FoxyProxy recommandé).</label></li>
+                    <li><label><input type="checkbox"> <strong>Prendre en main Burp Suite :</strong> Se concentrer sur les modules Proxy (interception et historique) et Repeater (répéter et modifier les requêtes).</label></li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>🏋️ Parcours Pratique sur PortSwigger (Le Gymnase)</h3>
+                <p>C'est ici que vous passerez le plus de temps. Ne lisez pas la solution ! Essayez, échouez, réessayez.</p>
+                <ul>
+                    <li><label><input type="checkbox"> Lire l'introduction du module <a href="https://portswigger.net/web-security/access-control" target="_blank">Access Control</a>.</label></li>
+                    <li><label><input type="checkbox"> Lab: <a href="https://portswigger.net/web-security/access-control/unprotected-admin-functionality" target="_blank">Unprotected admin functionality</a>.</label></li>
+                    <li><label><input type="checkbox"> Lab: <a href="https://portswigger.net/web-security/access-control/unprotected-admin-functionality-with-unpredictable-url" target="_blank">Unprotected admin functionality with unpredictable URL</a>.</label></li>
+                    <li><label><input type="checkbox"> Lab: <a href="https://portswigger.net/web-security/access-control/user-role-controlled-by-request-parameter" target="_blank">User role controlled by request parameter</a>.</label></li>
+                    <li><label><input type="checkbox"> Lab: <a href="https://portswigger.net/web-security/access-control/idor/lab-idor-user-id-controlled-by-request-parameter" target="_blank">User ID controlled by request parameter</a>.</label></li>
+                    <li><label><input type="checkbox"> Lire l'introduction du module <a href="https://portswigger.net/web-security/sql-injection" target="_blank">SQL Injection</a> pour comprendre le concept.</label></li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>📚 Lecture Méthodologique (Le Livre de Stratégie)</h3>
+                 <ul>
+                    <li><label><input type="checkbox"> Lire <a href="https://www.yogosha.com/fr/bug-bounty/guide-ultime-bug-bounty/" target="_blank">"Le guide ultime du Bug Bounty" de Yogosha</a> pour une vue d'ensemble.</label></li>
+                    <li><label><input type="checkbox"> Lire la page officielle de l'<a href="https://owasp.org/Top10/fr/A01_2021-Broken_Access_Control/" target="_blank">OWASP sur le Broken Access Control</a>.</label></li>
+                    <li><label><input type="checkbox"> Lire un exemple de write-up sur un IDOR : <a href="https://infosecwriteups.com/my-first-idor-vulnerability-ever-found-35a01768a734" target="_blank">"My First IDOR Vulnerability Ever Found"</a> (en anglais, mais très formateur).</label></li>
+                </ul>
+            </div>
+            
+             <div class="section">
+                <h3>🌍 Immersion et Culture (Observation du Terrain)</h3>
+                 <ul>
+                    <li><label><input type="checkbox"> Créer un compte sur <a href="https://yeswehack.com/" target="_blank">YesWeHack</a> et <a href="https://hackerone.com/" target="_blank">HackerOne</a>.</label></li>
+                    <li><label><input type="checkbox"> Explorer le <a href="https://hackerone.com/hacktivity" target="_blank">"Hactivity" de HackerOne</a> et les <a href="https://yeswehack.com/programs" target="_blank">programmes publics de YesWeHack</a> pour voir les types de vulnérabilités qui sont rapportées.</label></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="semaine2" class="tab-content">
+            <h2>Semaine 2 : La Pratique Approfondie</h2>
+            <p>On monte en puissance. On s'attaque à deux des classes de vulnérabilités les plus célèbres et les plus critiques : les injections SQL et le Cross-Site Scripting (XSS).</p>
+            
+            <blockquote>
+                <strong>Objectif de la semaine :</strong> Réussir à exploiter une injection SQL pour extraire des données et une faille XSS "Reflected" pour exécuter du code JavaScript. Comprendre la structure d'un rapport de qualité.
+            </blockquote>
+
+            <div class="section">
+                <h3>🧠 Concepts et Vulnérabilités à Maîtriser</h3>
+                <ul>
+                    <li><label><input type="checkbox"> Approfondissement de <strong>A03:2021 - Injection</strong>, focus sur les injections SQL (SQLi).</label></li>
+                    <li><label><input type="checkbox"> Introduction au Cross-Site Scripting (XSS) - Reflected, Stored, DOM.</label></li>
+                    <li><label><input type="checkbox"> Comprendre la différence fondamentale entre une vulnérabilité côté serveur (SQLi) et côté client (XSS).</label></li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>🛠️ Outils Essentiels</h3>
+                <ul>
+                    <li><label><input type="checkbox"> <strong>Approfondir Burp Suite :</strong> Utiliser Repeater de manière intensive pour tester des payloads. Découvrir l'onglet Intruder pour l'automatisation simple.</label></li>
+                    <li><label><input type="checkbox"> <strong>Installer et utiliser <code>ffuf</code> :</strong> Un outil en ligne de commande essentiel pour découvrir des pages ou des répertoires cachés (fuzzing). C'est votre premier pas dans la reconnaissance (recon).</label></li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>🏋️ Parcours Pratique sur PortSwigger (Le Gymnase)</h3>
+                <p>La difficulté augmente, mais la satisfaction aussi. La rigueur est la clé.</p>
+                <ul>
+                    <li><label><input type="checkbox"> Lab SQLi: <a href="https://portswigger.net/web-security/sql-injection/union-attacks/lab-determine-number-of-columns" target="_blank">UNION attack, determining the number of columns</a>.</label></li>
+                    <li><label><input type="checkbox"> Lab SQLi: <a href="https://portswigger.net/web-security/sql-injection/union-attacks/lab-find-column-containing-text" target="_blank">UNION attack, finding a column with a useful data type</a>.</label></li>
+                     <li><label><input type="checkbox"> Lab XSS: <a href="https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded" target="_blank">Reflected XSS into HTML context with nothing encoded</a>.</label></li>
+                    <li><label><input type="checkbox"> Lab XSS: <a href="https://portswigger.net/web-security/cross-site-scripting/stored/lab-html-context-nothing-encoded" target="_blank">Stored XSS into HTML context with nothing encoded</a>.</label></li>
+                    <li><label><input type="checkbox"> <strong>Défi :</strong> Compléter au minimum les niveaux <strong>"Apprentice"</strong> et <strong>"Practitioner"</strong> du module <a href="https://portswigger.net/web-security/sql-injection" target="_blank">SQL Injection</a> et le niveau <strong>"Apprentice"</strong> du module <a href="https://portswigger.net/web-security/cross-site-scripting" target="_blank">Cross-Site Scripting (XSS)</a>.</label></li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>📚 Lecture Méthodologique (Le Livre de Stratégie)</h3>
+                 <ul>
+                    <li><label><input type="checkbox"> Lire un article sur la reconnaissance : <a href="https://cyberinstitut.fr/la-reconnaissance-en-bug-bounty/" target="_blank">"La Reconnaissance en Bug Bounty" du CyberInstitut</a>.</label></li>
+                    <li><label><input type="checkbox"> Lire la page officielle de l'<a href="https://owasp.org/Top10/fr/A03_2021-Injection/" target="_blank">OWASP sur les Injections</a>.</label></li>
+                    <li><label><input type="checkbox"> <strong>Action cruciale :</strong> Trouver et analyser 5 rapports de vulnérabilités <strong>divulgués publiquement</strong> (disclosed) sur le <a href="https://hackerone.com/hacktivity" target="_blank">Hactivity de HackerOne</a> pour des failles SQLi et XSS. Notez la structure, la clarté, la preuve de concept.</label></li>
+                </ul>
+            </div>
+            
+             <div class="section">
+                <h3>🌍 Immersion et Culture (Observation du Terrain)</h3>
+                 <ul>
+                    <li><label><input type="checkbox"> Suivre des "bug hunters" francophones et anglophones influents sur Twitter. Observer les types de failles qu'ils partagent.</label></li>
+                    <li><label><input type="checkbox"> Continuer la veille quotidienne sur les plateformes et lire au moins un write-up par jour sur Medium/Twitter.</label></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="semaine3" class="tab-content">
+            <h2>Semaine 3 : Méthodologie et Préparation Finale</h2>
+            <p>La dernière ligne droite. On consolide les acquis, on structure une méthode de travail et on se prépare mentalement pour l'événement live.</p>
+
+            <blockquote>
+                <strong>Objectif de la semaine :</strong> Établir une checklist de reconnaissance personnelle et reproductible. Savoir auditer une fonctionnalité web de A à Z (de la découverte à la rédaction du rapport). Être confiant sur sa capacité à trouver au moins une des vulnérabilités étudiées.
+            </blockquote>
+            
+            <div class="section">
+                <h3>🧠 Concepts et Vulnérabilités à Maîtriser</h3>
+                <ul>
+                    <li><label><input type="checkbox"> <strong>Méthodologie de Reconnaissance :</strong> L'art de trouver des cibles potentielles (sous-domaines, répertoires, paramètres).</label></li>
+                    <li><label><input type="checkbox"> Révision des vulnérabilités vues et introduction à <a href="https://owasp.org/Top10/fr/A05_2021-Security_Misconfiguration/" target="_blank">A05:2021 - Security Misconfiguration</a>.</label></li>
+                    <li><label><input type="checkbox"> <strong>La Rédaction de Rapports de Qualité :</strong> Titre clair, sévérité (CVSS), description concise, étapes de reproduction claires et numérotées, preuve de concept (PoC), remédiation suggérée.</label></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>🛠️ Outils Essentiels</h3>
+                <ul>
+                    <li><label><input type="checkbox"> <strong>Maîtrise du workflow :</strong> Utiliser tous les outils en synergie. Navigateur -> Burp Proxy -> Repeater (pour tester) / Intruder (pour fuzzer) -> Prise de notes.</label></li>
+                    <li><label><input type="checkbox"> <strong>Choisir un outil de prise de notes :</strong> Obsidian, CherryTree, ou même un simple éditeur de texte. L'important est de structurer ses trouvailles par cible.</label></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>🏋️ Parcours Pratique sur PortSwigger (Le Gymnase)</h3>
+                <p>On applique la méthodologie. Pour chaque lab, faites une mini-phase de recon avant de vous jeter sur l'exploitation.</p>
+                <ul>
+                    <li><label><input type="checkbox"> Revenir sur des labs déjà faits (IDOR, XSS) et essayer de les résoudre plus rapidement, en suivant une méthode.</label></li>
+                    <li><label><input type="checkbox"> Lab Directory Traversal : <a href="https://portswigger.net/web-security/file-path-traversal/lab-simple" target="_blank">File path traversal, simple case</a>.</label></li>
+                    <li><label><input type="checkbox"> <strong>Exercice de synthèse :</strong> Choisir une catégorie de lab (ex: XSS) et faire 3 labs "Practitioner" en rédigeant un rapport complet pour chaque, comme si vous alliez le soumettre.</label></li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>📚 Lecture Méthodologique (Le Livre de Stratégie)</h3>
+                 <ul>
+                    <li><label><input type="checkbox"> Lire des articles sur "My first live hacking event" pour gérer le stress et les attentes.</label></li>
+                    <li><label><input type="checkbox"> Étudier en détail la documentation de HackerOne sur <a href="https://docs.hackerone.com/hackers/quality-reports.html" target="_blank">ce qui constitue un rapport de qualité</a>.</label></li>
+                    <li><label><input type="checkbox"> <strong>Créer votre checklist personnelle :</strong> Basée sur vos lectures et votre pratique, rédigez une liste de 10-15 points à vérifier sur chaque nouvelle fonctionnalité (Ex: "Y a-t-il un ID dans l'URL ? -> Tester IDOR", "Y a-t-il un champ de recherche ? -> Tester XSS Reflected", etc.).</label></li>
+                </ul>
+            </div>
+            
+             <div class="section">
+                <h3>멘 Préparation pour le Jour J</h3>
+                 <ul>
+                    <li><label><input type="checkbox"> <strong>Dormez bien la veille.</strong> La chasse aux bugs est un marathon, pas un sprint.</label></li>
+                    <li><label><input type="checkbox"> <strong>Ne visez pas la faille la plus complexe.</strong> Concentrez-vous sur les "low-hanging fruits" (IDORs, XSS simples, erreurs de configuration).</label></li>
+                    <li><label><input type="checkbox"> <strong>La qualité prime sur la quantité.</strong> Un seul rapport bien rédigé sur une faille à faible impact vaut mieux que dix rapports de mauvaise qualité sur des "non-problèmes".</label></li>
+                    <li><label><input type="checkbox"> <strong>Soyez professionnel et humble.</strong> C'est votre premier événement, l'objectif est d'apprendre, de réseauter et de prendre du plaisir.</label></li>
+                 </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            event.currentTarget.className += " active";
+        }
+    </script>
+
+</body>
+</html>
